@@ -1663,20 +1663,19 @@ public sealed class Search : IDisposable
                 var stringBuilder = new StringBuilder("pv");
                 var bestMove = _bestMoves[pv];
                 var move = bestMove.Move;
-                for (var moveIndex = 0; moveIndex < board.CurrentPosition.MoveIndex; moveIndex++)
+                writePv: for (var moveIndex = 0; moveIndex < board.CurrentPosition.MoveIndex; moveIndex++)
                 {
                     if (Move.Equals(_principalVariations[moveIndex][0][0], move))
                     {
                         for (var pvMoveIndex = 0; pvMoveIndex < MaxHorizon; pvMoveIndex++)
                         {
                             var pvMove = _principalVariations[moveIndex][0][pvMoveIndex];
-                            if (pvMove == Move.Null) goto writePv;
+                            if (pvMove == Move.Null) break writePv;
                             stringBuilder.Append($" {Move.ToLongAlgebraic(pvMove)}");
                         }
                     }
                 }
 
-                writePv:
                 // Write message with principal variation(s).
                 var pvLongAlgebraic = stringBuilder.ToString();
 
