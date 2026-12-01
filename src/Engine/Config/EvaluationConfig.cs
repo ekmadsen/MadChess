@@ -20,26 +20,26 @@ public sealed class EvaluationConfig
 
     // Material
     public int MgPawnMaterial = 100;
-    public int EgPawnMaterial = 199;
-    public int MgKnightMaterial = 395;
-    public int EgKnightMaterial = 729;
-    public int MgBishopMaterial = 426;
-    public int EgBishopMaterial = 757;
-    public int MgRookMaterial = 535;
-    public int EgRookMaterial = 1337;
-    public int MgQueenMaterial = 1266;
-    public int EgQueenMaterial = 2358;
-    public int EgMaterialDisadvantagePawns = 141;
-    public int EgMaterialDisadvantageAtLeastOnePawn = 95;
+    public int EgPawnMaterial = 198;
+    public int MgKnightMaterial = 388;
+    public int EgKnightMaterial = 735;
+    public int MgBishopMaterial = 422;
+    public int EgBishopMaterial = 762;
+    public int MgRookMaterial = 529;
+    public int EgRookMaterial = 1351;
+    public int MgQueenMaterial = 1262;
+    public int EgQueenMaterial = 2359;
+    public int EgMaterialDisadvantagePawns = 145;
+    public int EgMaterialDisadvantageAtLeastOnePawn = 186;
 
     // Passed Pawns
-    public int PassedPawnPowerPer128 = 327;
-    public int MgPassedPawnScalePer128 = 162;
-    public int EgPassedPawnScalePer128 = 300;
-    public int MgFreePassedPawnScalePer128 = 214;
-    public int EgFreePassedPawnScalePer128 = 608;
+    public int PassedPawnPowerPer128 = 329;
+    public int MgPassedPawnScalePer128 = 167;
+    public int EgPassedPawnScalePer128 = 297;
+    public int MgFreePassedPawnScalePer128 = 228;
+    public int EgFreePassedPawnScalePer128 = 603;
     public int MgConnectedPassedPawnScalePer128 = 3;
-    public int EgConnectedPassedPawnScalePer128 = 102;
+    public int EgConnectedPassedPawnScalePer128 = 103;
     public int EgKingEscortedPassedPawn = 18;
     public int UnstoppablePassedPawn => EgQueenMaterial - (2 * EgPawnMaterial); // Incentivize engine to promote pawns.
 
@@ -47,79 +47,79 @@ public sealed class EvaluationConfig
     public int MgKingSafetyPowerPer128 = 260;
     public int MgKingSafetyScalePer128 = 37;
     public int MgKingSafetyKnightAttackOuterRingPer8 = 28;
-    public int MgKingSafetyKnightAttackInnerRingPer8 = 23;
+    public int MgKingSafetyKnightAttackInnerRingPer8 = 22;
     public int MgKingSafetyKnightProximityPer8 = 0;
     public int MgKingSafetyBishopAttackOuterRingPer8 = 12;
     public int MgKingSafetyBishopAttackInnerRingPer8 = 26;
-    public int MgKingSafetyBishopProximityPer8 = 0;
+    public int MgKingSafetyBishopProximityPer8 = 1;
     public int MgKingSafetyRookAttackOuterRingPer8 = 14;
     public int MgKingSafetyRookAttackInnerRingPer8 = 18;
-    public int MgKingSafetyRookProximityPer8 = 3;
-    public int MgKingSafetyQueenAttackOuterRingPer8 = 20;
-    public int MgKingSafetyQueenAttackInnerRingPer8 = 16;
+    public int MgKingSafetyRookProximityPer8 = 4;
+    public int MgKingSafetyQueenAttackOuterRingPer8 = 19;
+    public int MgKingSafetyQueenAttackInnerRingPer8 = 15;
     public int MgKingSafetyQueenProximityPer8 = 12;
     public int MgKingSafetySemiOpenFilePer8 = 18;
     public int MgKingSafetyPawnShieldPer8 = 15;
     public int MgKingSafetyDefendingPiecesPer8 = 14;
 
     // Pawn Location
-    public int MgPawnAdvancement = 1;
+    public int MgPawnAdvancement = 0;
     public int EgPawnAdvancement = 15;
-    public int MgPawnSquareCentrality = 7;
-    public int EgPawnSquareCentrality = -28;
-    public int MgPawnFileCentrality = -9;
-    public int EgPawnFileCentrality = 17;
-    public int MgPawnCorner = -6;
-    public int EgPawnCorner = 9;
+    public int MgPawnSquareCentrality = 13;
+    public int EgPawnSquareCentrality = -29;
+    public int MgPawnFileCentrality = -13;
+    public int EgPawnFileCentrality = 19;
+    public int MgPawnCorner = -5;
+    public int EgPawnCorner = 11;
 
     // Knight Location 
     public int MgKnightAdvancement = 1;
     public int EgKnightAdvancement = 14;
-    public int MgKnightSquareCentrality = 4;
+    public int MgKnightSquareCentrality = 5;
     public int EgKnightSquareCentrality = 20;
     public int MgKnightFileCentrality = 0;
     public int EgKnightFileCentrality = -4;
-    public int MgKnightCorner = -3;
-    public int EgKnightCorner = -31;
+    public int MgKnightCorner = -4;
+    public int EgKnightCorner = -28;
 
     // Bishop Location
-    public int MgBishopAdvancement = -1;
-    public int EgBishopAdvancement = 8;
+    public int MgBishopAdvancement = -2;
+    public int EgBishopAdvancement = 7;
     public int MgBishopSquareCentrality = 13;
-    public int EgBishopSquareCentrality = 3;
+    public int EgBishopSquareCentrality = 2;
     public int MgBishopFileCentrality = -7;
-    public int EgBishopFileCentrality = 6;
-    public int MgBishopCorner = 4;
-    public int EgBishopCorner = -5;
+    public int EgBishopFileCentrality = 7;
+    public int MgBishopCorner = 3;
+    public int EgBishopCorner = -3;
 
     // Rook Location
-    public int MgRookAdvancement = 9;
-    public int EgRookAdvancement = 14;
-    public int MgRookSquareCentrality = -17;
+    public int MgRookAdvancement = 7;
+    public int EgRookAdvancement = 13;
+    public int MgRookSquareCentrality = -18;
     public int EgRookSquareCentrality = 5;
-    public int MgRookFileCentrality = 15;
-    public int EgRookFileCentrality = -9;
-    public int MgRookCorner = -5;
-    public int EgRookCorner = -5;
+    public int MgRookFileCentrality = 16;
+    public int EgRookFileCentrality = -10;
+    public int MgRookCorner = -6;
+    public int EgRookCorner = -4;
 
     // Queen Location
-    public int MgQueenAdvancement = -16;
+    public int MgQueenAdvancement = -17;
     public int EgQueenAdvancement = 31;
     public int MgQueenSquareCentrality = -4;
-    public int EgQueenSquareCentrality = 25;
+    public int EgQueenSquareCentrality = 17;
     public int MgQueenFileCentrality = -1;
     public int EgQueenFileCentrality = -4;
-    public int MgQueenCorner = 2;
+    public int MgQueenCorner = 3;
     public int EgQueenCorner = -6;
 
     // King Location
-    public int MgKingAdvancement = 13;
-    public int EgKingAdvancement = 23;
+    public int MgKingAdvancement = 11;
+    public int EgKingAdvancement = 24;
     public int MgKingSquareCentrality = 13;
-    public int EgKingSquareCentrality = 13;
+    public int EgKingSquareCentrality = 12;
     public int MgKingFileCentrality = 3;
     public int EgKingFileCentrality = 6;
-    public int MgKingCorner = 5;
+    public int MgKingCorner = 6;
     public int EgKingCorner = -1;
 
     // Piece Mobility
@@ -127,38 +127,38 @@ public sealed class EvaluationConfig
     public int MgKnightMobilityScale = 64;
     public int EgKnightMobilityScale = 117;
     public int MgBishopMobilityScale = 68;
-    public int EgBishopMobilityScale = 178;
-    public int MgRookMobilityScale = 107;
-    public int EgRookMobilityScale = 124;
+    public int EgBishopMobilityScale = 183;
+    public int MgRookMobilityScale = 110;
+    public int EgRookMobilityScale = 130;
     public int MgQueenMobilityScale = 95;
-    public int EgQueenMobilityScale = 127;
+    public int EgQueenMobilityScale = 214;
 
     // Pawn Structure
-    public int MgIsolatedPawn = 13;
-    public int EgIsolatedPawn = 35;
+    public int MgIsolatedPawn = 15;
+    public int EgIsolatedPawn = 39;
     public int MgDoubledPawn = 29;
-    public int EgDoubledPawn = 29;
+    public int EgDoubledPawn = 17;
 
     // Threats
-    public int MgPawnThreatenMinor = 42;
+    public int MgPawnThreatenMinor = 41;
     public int EgPawnThreatenMinor = 46;
-    public int MgPawnThreatenMajor = 65;
-    public int EgPawnThreatenMajor = 63;
-    public int MgMinorThreatenMajor = 48;
-    public int EgMinorThreatenMajor = 47;
+    public int MgPawnThreatenMajor = 63;
+    public int EgPawnThreatenMajor = 58;
+    public int MgMinorThreatenMajor = 49;
+    public int EgMinorThreatenMajor = 46;
 
     // Minor Pieces
-    public int MgBishopPair = 25;
-    public int EgBishopPair = 155;
-    public int MgKnightOutpost = 35;
-    public int EgKnightOutpost = 31;
+    public int MgBishopPair = 24;
+    public int EgBishopPair = 160;
+    public int MgKnightOutpost = 38;
+    public int EgKnightOutpost = 32;
     public int MgBishopOutpost = 46;
-    public int EgBishopOutpost = 23;
+    public int EgBishopOutpost = 17;
 
     // Major Pieces
     // ReSharper disable InconsistentNaming
-    public int MgRook7thRank = 9;
-    public int EgRook7thRank = 11;
+    public int MgRook7thRank = 7;
+    public int EgRook7thRank = 18;
     // ReSharper restore InconsistentNaming
 
     // Limit Strength
