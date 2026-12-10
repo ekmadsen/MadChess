@@ -974,6 +974,8 @@ public sealed class Evaluation
 
     private void EvaluateKingSafetyMobilityThreats(Position position, Color color)
     {
+        var pawns = position.GetPawns(color);
+
         var enemyColor = 1 - color;
         var enemyKingSquare = Bitwise.FirstSetSquare(position.GetKing(enemyColor));
         var enemyKingOuterRing = Board.OuterRingMasks[(int)enemyKingSquare];
@@ -1036,15 +1038,32 @@ public sealed class Evaluation
         }
 
         // Evaluate enemy king near semi-open files.
-        var semiOpenFilesNearEnemyKing = 0;
-        if ((enemyKingFile > 0) && ((Board.FileMasks[enemyKingFile - 1] & allEnemyPawns) == 0)) semiOpenFilesNearEnemyKing++; // File Left of Enemy King
-        if ((Board.FileMasks[enemyKingFile] & allEnemyPawns) == 0) semiOpenFilesNearEnemyKing++; // Enemy King File
-        if ((enemyKingFile < 7) && ((Board.FileMasks[enemyKingFile + 1] & allEnemyPawns) == 0)) semiOpenFilesNearEnemyKing++; // File Right of Enemy King
-        mgEnemyKingSafetyPer8 += semiOpenFilesNearEnemyKing * Config.MgKingSafetySemiOpenFilePer8;
+        var attackerSemiOpenFilesNearEnemyKing = 0;
+        var defenderSemiOpenFilesNearEnemyKing = 0;
+        ulong fileMask;
+        if (enemyKingFile > 0)
+        {
+            // File Left of Enemy King
+            fileMask = Board.FileMasks[enemyKingFile - 1];
+            if ((fileMask & pawns) == 0) attackerSemiOpenFilesNearEnemyKing++;
+            if ((fileMask & allEnemyPawns) == 0) defenderSemiOpenFilesNearEnemyKing++;
+        }
+        // Enemy King File
+        fileMask = Board.FileMasks[enemyKingFile];
+        if ((fileMask & pawns) == 0) attackerSemiOpenFilesNearEnemyKing++;
+        if ((fileMask & allEnemyPawns) == 0) defenderSemiOpenFilesNearEnemyKing++;
+        // File Right of Enemy King
+        if (enemyKingFile < 7)
+        {
+            fileMask = Board.FileMasks[enemyKingFile + 1];
+            if ((fileMask & pawns) == 0) attackerSemiOpenFilesNearEnemyKing++;
+            if ((fileMask & allEnemyPawns) == 0) defenderSemiOpenFilesNearEnemyKing++;
+        }
+        mgEnemyKingSafetyPer8 += (defenderSemiOpenFilesNearEnemyKing * Config.MgKingSafetyDefenderSemiOpenFilePer8) + (attackerSemiOpenFilesNearEnemyKing * Config.MgKingSafetyAttackerSemiOpenFilePer8);
 
         // Evaluate enemy king pawn shield.
         var pawnsMissingFromShield = 3 - Bitwise.CountSetBits(allEnemyPawns & Board.PawnShieldMasks[(int)enemyColor][(int)enemyKingSquare]);
-        mgEnemyKingSafetyPer8 += pawnsMissingFromShield * Config.MgKingSafetyPawnShieldPer8;
+        mgEnemyKingSafetyPer8 += FastMath.Max(pawnsMissingFromShield, 0) * Config.MgKingSafetyPawnShieldPer8;
 
         // Evaluate average distance of defending pieces from enemy king.
         var defendingPieces = position.GetMajorAndMinorPieces(enemyColor);
@@ -1309,7 +1328,8 @@ public sealed class Evaluation
         stringBuilder.AppendLine($"King Safety RookAttackInnerRingPer8:    {Config.MgKingSafetyRookAttackInnerRingPer8:000}");
         stringBuilder.AppendLine($"King Safety QueenAttackOuterRingPer8:   {Config.MgKingSafetyQueenAttackOuterRingPer8:000}");
         stringBuilder.AppendLine($"King Safety QueenAttackInnerRingPer8:   {Config.MgKingSafetyQueenAttackInnerRingPer8:000}");
-        stringBuilder.AppendLine($"King Safety SemiOpenFilePer8:           {Config.MgKingSafetySemiOpenFilePer8:000}");
+        stringBuilder.AppendLine($"King Safety AttackerSemiOpenFilePer8:   {Config.MgKingSafetyAttackerSemiOpenFilePer8:000}");
+        stringBuilder.AppendLine($"King Safety DefenderSemiOpenFilePer8:   {Config.MgKingSafetyDefenderSemiOpenFilePer8:000}");
         stringBuilder.AppendLine($"King Safety PawnShieldPer8:             {Config.MgKingSafetyPawnShieldPer8:000}");
         stringBuilder.AppendLine();
 
