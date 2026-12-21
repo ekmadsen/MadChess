@@ -33,19 +33,19 @@ public sealed class EvaluationConfig
     public int EgMaterialDisadvantageAtLeastOnePawn = 180;
 
     // Passed Pawns
-    public int PassedPawnPowerPer128 = 332;
-    public int MgPassedPawnScalePer128 = 178;
-    public int EgPassedPawnScalePer128 = 278;
-    public int MgFreePassedPawnScalePer128 = 214;
-    public int EgFreePassedPawnScalePer128 = 586;
-    public int MgConnectedPassedPawnScalePer128 = 5;
-    public int EgConnectedPassedPawnScalePer128 = 99;
-    public int EgKingEscortedPassedPawn = 19;
+    public int PassedPawnPowerPer128 = 348;
+    public int MgPassedPawnScalePer128 = 174;
+    public int EgPassedPawnScalePer128 = 205;
+    public int MgFreePassedPawnScalePer128 = 187;
+    public int EgFreePassedPawnScalePer128 = 464;
+    public int MgConnectedPassedPawnScalePer128 = 2;
+    public int EgConnectedPassedPawnScalePer128 = 88;
+    public int EgKingEscortedPassedPawn = 21;
     public int UnstoppablePassedPawn => EgQueenMaterial - (2 * EgPawnMaterial); // Incentivize engine to promote pawns.
 
     // King Safety
-    public int MgKingSafetyPowerPer128 = 260;
-    public int MgKingSafetyScalePer128 = 36;
+    public int MgKingSafetyPowerPer128 = 287;
+    public int MgKingSafetyScalePer128 = 14;
     public int MgKingSafetyKnightAttackOuterRingPer8 = 28;
     public int MgKingSafetyKnightAttackInnerRingPer8 = 21;
     public int MgKingSafetyKnightProximityPer8 = 1;
@@ -58,10 +58,10 @@ public sealed class EvaluationConfig
     public int MgKingSafetyQueenAttackOuterRingPer8 = 17;
     public int MgKingSafetyQueenAttackInnerRingPer8 = 15;
     public int MgKingSafetyQueenProximityPer8 = 13;
-    public int MgKingSafetyAttackerSemiOpenFilePer8 = 5;
-    public int MgKingSafetyDefenderSemiOpenFilePer8 = 20;
-    public int MgKingSafetyPawnShieldPer8 = 13;
-    public int MgKingSafetyDefendingPiecesPer8 = 14;
+    public int MgKingSafetyAttackerSemiOpenFilePer8 = 11;
+    public int MgKingSafetyDefenderSemiOpenFilePer8 = 21;
+    public int MgKingSafetyPawnShieldPer8 = 15;
+    public int MgKingSafetyDefendingPiecesPer8 = 17;
 
     // Pawn Location
     public int MgPawnAdvancement = -3;
@@ -124,15 +124,15 @@ public sealed class EvaluationConfig
     public int EgKingCorner = 0;
 
     // Piece Mobility
-    public int PieceMobilityPowerPer128 = 94;
-    public int MgKnightMobilityScale = 55;
-    public int EgKnightMobilityScale = 119;
-    public int MgBishopMobilityScale = 65;
-    public int EgBishopMobilityScale = 188;
-    public int MgRookMobilityScale = 100;
-    public int EgRookMobilityScale = 142;
-    public int MgQueenMobilityScale = 97;
-    public int EgQueenMobilityScale = 250;
+    public int PieceMobilityPowerPer128 = 88;
+    public int MgKnightMobilityScale = 58;
+    public int EgKnightMobilityScale = 134;
+    public int MgBishopMobilityScale = 63;
+    public int EgBishopMobilityScale = 198;
+    public int MgRookMobilityScale = 106;
+    public int EgRookMobilityScale = 147;
+    public int MgQueenMobilityScale = 100;
+    public int EgQueenMobilityScale = 339;
 
     // Pawn Structure
     public int MgIsolatedPawn = 14;

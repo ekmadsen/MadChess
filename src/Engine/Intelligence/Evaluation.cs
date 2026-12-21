@@ -327,15 +327,15 @@ public sealed class Evaluation
             egPieceMobility[moves] = Formula.GetNonLinearBonus(fractionOfMaxMoves, egMobilityScale, pieceMobilityPower, -egMobilityScale / 2);
         }
 
-        // Adjust constant so piece mobility bonus for average number of moves is zero.
-        var averageMoves = maxMoves / 2;
-        var averageMgBonus = mgPieceMobility[averageMoves];
-        var averageEgBonus = egPieceMobility[averageMoves];
+        // Adjust constant so piece mobility bonus for median number of moves is zero.
+        var medianMoves = maxMoves / 2;
+        var medianMgBonus = mgPieceMobility[medianMoves];
+        var medianEgBonus = egPieceMobility[medianMoves];
 
         for (var moves = 0; moves <= maxMoves; moves++)
         {
-            mgPieceMobility[moves] -= averageMgBonus;
-            egPieceMobility[moves] -= averageEgBonus;
+            mgPieceMobility[moves] -= medianMgBonus;
+            egPieceMobility[moves] -= medianEgBonus;
         }
     }
 
@@ -518,8 +518,8 @@ public sealed class Evaluation
         EvaluatePawns(position, Color.White);
         EvaluatePawns(position, Color.Black);
 
-        EvaluateKingSafetyMobilityThreats(position, Color.White);
-        EvaluateKingSafetyMobilityThreats(position, Color.Black);
+        EvaluateMobilityKingSafetyThreats(position, Color.White);
+        EvaluateMobilityKingSafetyThreats(position, Color.Black);
 
         EvaluateMinorPieces(position, Color.White);
         EvaluateMinorPieces(position, Color.Black);
@@ -972,7 +972,7 @@ public sealed class Evaluation
     }
 
 
-    private void EvaluateKingSafetyMobilityThreats(Position position, Color color)
+    private void EvaluateMobilityKingSafetyThreats(Position position, Color color)
     {
         var pawns = position.GetPawns(color);
 
@@ -1006,23 +1006,23 @@ public sealed class Evaluation
 
             while ((square = Bitwise.PopFirstSetSquare(ref pieces)) != Square.Illegal)
             {
+                // Evaluate piece mobility using safe moves.
+                var pieceMovesMask = getPieceMovesMask(square, position.Occupancy);
+                var moves = pieceMovesMask & safeSquares & unOrEnemyOccupiedSquares;
+                var (mgPieceMobilityScore, egPieceMobilityScore) = GetPieceMobilityScore(moves, _mgPieceMobility[(int)colorlessPiece], _egPieceMobility[(int)colorlessPiece]);
+                _staticScore.MgPieceMobility[(int)color] += mgPieceMobilityScore;
+                _staticScore.EgPieceMobility[(int)color] += egPieceMobilityScore;
+
                 // Evaluate piece proximity to enemy king.
                 var distanceToEnemyKing = Board.SquareDistances[(int)square][(int)enemyKingSquare];
                 mgEnemyKingSafetyPer8 += (7 - distanceToEnemyKing) * _mgKingSafetyPieceProximityWeights[(int)colorlessPiece];
 
                 // Evaluate king safety using safe xray moves, including captures of own pieces.
                 var pieceXrayMovesMask = getPieceXrayMovesMask(square, color, position);
-                var moves = pieceXrayMovesMask & safeSquares;
+                moves = pieceXrayMovesMask & safeSquares;
                 var outerRingAttackWeight = _mgKingSafetyAttackWeights[(int)colorlessPiece][(int)Ring.Outer];
                 var innerRingAttackWeight = _mgKingSafetyAttackWeights[(int)colorlessPiece][(int)Ring.Inner];
-                mgEnemyKingSafetyPer8 += GetKingSafetyIndexIncrement(moves, enemyKingOuterRing, enemyKingInnerRing, outerRingAttackWeight, innerRingAttackWeight);
-
-                // Evaluate piece mobility using safe moves.
-                var pieceMovesMask = getPieceMovesMask(square, position.Occupancy);
-                moves = pieceMovesMask & safeSquares & unOrEnemyOccupiedSquares;
-                var (mgPieceMobilityScore, egPieceMobilityScore) = GetPieceMobilityScore(moves, _mgPieceMobility[(int)colorlessPiece], _egPieceMobility[(int)colorlessPiece]);
-                _staticScore.MgPieceMobility[(int)color] += mgPieceMobilityScore;
-                _staticScore.EgPieceMobility[(int)color] += egPieceMobilityScore;
+                mgEnemyKingSafetyPer8 += GetKingSafetyIndexIncrement(moves, enemyKingOuterRing, outerRingAttackWeight, enemyKingInnerRing, innerRingAttackWeight);
 
                 // Pawn threats are evaluated separately in EvaluatePawns method.
 
@@ -1095,7 +1095,7 @@ public sealed class Evaluation
 
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static int GetKingSafetyIndexIncrement(ulong pieceDestinations, ulong outerRing, ulong innerRing, int outerRingAttackWeight, int innerRingAttackWeight)
+    private static int GetKingSafetyIndexIncrement(ulong pieceDestinations, ulong outerRing, int outerRingAttackWeight, ulong innerRing, int innerRingAttackWeight)
     {
         var attackedOuterRingSquares = Bitwise.CountSetBits(pieceDestinations & outerRing);
         var attackedInnerRingSquares = Bitwise.CountSetBits(pieceDestinations & innerRing);

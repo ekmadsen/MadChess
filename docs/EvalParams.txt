@@ -143,26 +143,26 @@ Endgame King Location
 +023  +041  +048  +055  +055  +048  +041  +023
 +000  +007  +014  +021  +021  +014  +007  +000
 
-Middlegame Passed Pawns:            +000 +001 +008 +024 +050 +090 +145 +000
-Endgame Passed Pawns:               +000 +002 +013 +037 +079 +141 +226 +000
-Middlegame Free Passed Pawns:       +000 +001 +010 +028 +060 +108 +174 +000
-Endgame Free Passed Pawns:          +000 +004 +027 +079 +166 +297 +477 +000
-Middlegame Connected Passed Pawns:  +000 +000 +000 +000 +001 +002 +004 +000
-Endgame Connected Passed Pawns:     +000 +000 +004 +013 +028 +050 +080 +000
-Endgame King Escorted Passed Pawn:  19
+Middlegame Passed Pawns:            +000 +001 +008 +026 +058 +108 +177 +000
+Endgame Passed Pawns:               +000 +001 +010 +031 +069 +127 +208 +000
+Middlegame Free Passed Pawns:       +000 +001 +009 +028 +063 +116 +190 +000
+Endgame Free Passed Pawns:          +000 +003 +023 +071 +157 +288 +473 +000
+Middlegame Connected Passed Pawns:  +000 +000 +000 +000 +000 +001 +002 +000
+Endgame Connected Passed Pawns:     +000 +000 +004 +013 +029 +054 +089 +000
+Endgame King Escorted Passed Pawn:  21
 Unstoppable Passed Pawn:            1981
 
-Middlegame Knight Mobility:  -033 -022 -014 -007 +000 +005 +011 +016 +022
-   Endgame Knight Mobility:  -071 -046 -029 -014 +000 +013 +025 +036 +048
+Middlegame Knight Mobility:  -036 -023 -014 -007 +000 +005 +011 +016 +022
+   Endgame Knight Mobility:  -083 -051 -032 -015 +000 +014 +026 +039 +051
 
-Middlegame Bishop Mobility:  -036 -027 -020 -014 -009 -004 +000 +005 +009 +013 +017 +021 +025 +029
-   Endgame Bishop Mobility:  -106 -078 -059 -042 -027 -013 +000 +013 +025 +037 +049 +060 +071 +082
+Middlegame Bishop Mobility:  -037 -027 -020 -015 -009 -005 +000 +004 +008 +011 +015 +019 +022 +026
+   Endgame Bishop Mobility:  -116 -083 -062 -044 -028 -014 +000 +013 +025 +037 +049 +060 +071 +082
 
-  Middlegame Rook Mobility:  -060 -046 -037 -028 -021 -014 -007 +000 +006 +012 +018 +023 +029 +034 +040
-     Endgame Rook Mobility:  -085 -065 -051 -040 -029 -019 -009 +000 +009 +017 +025 +033 +041 +049 +057
+  Middlegame Rook Mobility:  -065 -048 -038 -029 -021 -013 -006 +000 +007 +013 +019 +024 +030 +035 +041
+     Endgame Rook Mobility:  -091 -068 -053 -041 -029 -019 -009 +000 +009 +017 +025 +033 +041 +048 +056
 
- Middlegame Queen Mobility:  -056 -048 -042 -037 -033 -028 -024 -021 -017 -013 -010 -006 -003 +000 +003 +006 +010 +013 +016 +018 +021 +024 +027 +030 +032 +035 +038 +041
-    Endgame Queen Mobility:  -146 -124 -110 -097 -085 -074 -064 -054 -044 -035 -026 -017 -009 +000 +008 +016 +024 +031 +039 +047 +054 +061 +069 +076 +083 +090 +097 +104
+ Middlegame Queen Mobility:  -060 -050 -044 -038 -034 -029 -025 -021 -017 -014 -010 -007 -003 +000 +003 +006 +009 +012 +015 +018 +021 +024 +026 +029 +032 +034 +037 +040
+    Endgame Queen Mobility:  -205 -170 -149 -131 -114 -099 -085 -071 -059 -046 -034 -023 -011 +000 +010 +021 +031 +041 +051 +061 +070 +080 +089 +098 +107 +116 +125 +134
 
 King Safety KnightAttackOuterRingPer8:  028
 King Safety KnightAttackInnerRingPer8:  021
@@ -172,8 +172,8 @@ King Safety RookAttackOuterRingPer8:    014
 King Safety RookAttackInnerRingPer8:    018
 King Safety QueenAttackOuterRingPer8:   017
 King Safety QueenAttackInnerRingPer8:   015
-King Safety AttackerSemiOpenFilePer8:   005
-King Safety DefenderSemiOpenFilePer8:   020
-King Safety PawnShieldPer8:             013
+King Safety AttackerSemiOpenFilePer8:   011
+King Safety DefenderSemiOpenFilePer8:   021
+King Safety PawnShieldPer8:             015
 
-Middlegame King Safety:  +000 +000 +001 +002 +004 +007 +010 +014 +019 +024 +030 +036 +043 +051 +059 +068 +078 +088 +099 +111 +123 +136 +149 +164 +178 +194 +210 +227 +244 +262 +281 +300 +320 +341 +363 +385 +407 +431 +455 +479 +504 +530 +557 +584 +612 +641 +670 +700 +731 +762 +794 +827 +860 +894 +929 +964 +1000+1036+1074+1112+1150+1189+1229+1270
+Middlegame King Safety:  +000 +000 +000 +001 +002 +004 +006 +008 +011 +015 +019 +023 +028 +034 +040 +047 +054 +062 +071 +080 +090 +100 +111 +123 +136 +149 +162 +177 +192 +207 +224 +241 +259 +277 +297 +316 +337 +359 +381 +404 +427 +451 +477 +502 +529 +556 +584 +613 +643 +673 +705 +737 +770 +803 +838 +873 +909 +946 +983 +1022+1061+1101+1142+1184
