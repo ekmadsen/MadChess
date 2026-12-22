@@ -96,12 +96,12 @@ public sealed class EvaluationConfig
     // Rook Location
     public int MgRookAdvancement = 7;
     public int EgRookAdvancement = 12;
-    public int MgRookSquareCentrality = -17;
-    public int EgRookSquareCentrality = 4;
-    public int MgRookFileCentrality = 15;
-    public int EgRookFileCentrality = -10;
+    public int MgRookSquareCentrality = -22;
+    public int EgRookSquareCentrality = 8;
+    public int MgRookFileCentrality = 18;
+    public int EgRookFileCentrality = -11;
     public int MgRookCorner = -3;
-    public int EgRookCorner = -4;
+    public int EgRookCorner = -5;
 
     // Queen Location
     public int MgQueenAdvancement = -18;
@@ -114,14 +114,14 @@ public sealed class EvaluationConfig
     public int EgQueenCorner = -8;
 
     // King Location
-    public int MgKingAdvancement = 8;
-    public int EgKingAdvancement = 23;
-    public int MgKingSquareCentrality = 10;
-    public int EgKingSquareCentrality = 11;
-    public int MgKingFileCentrality = 2;
-    public int EgKingFileCentrality = 7;
-    public int MgKingCorner = 1;
-    public int EgKingCorner = 0;
+    public int MgKingAdvancement = 7;
+    public int EgKingAdvancement = 29;
+    public int MgKingSquareCentrality = 16;
+    public int EgKingSquareCentrality = 5;
+    public int MgKingFileCentrality = 5;
+    public int EgKingFileCentrality = 14;
+    public int MgKingCorner = 5;
+    public int EgKingCorner = 4;
 
     // Piece Mobility
     public int PieceMobilityPowerPer128 = 88;

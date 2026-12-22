@@ -113,15 +113,15 @@ public sealed class ParticleSwarms : List<ParticleSwarm>
         //new Parameter(nameof(EvaluationConfig.EgMaterialDisadvantagePawns), 0, 200),
         //new Parameter(nameof(EvaluationConfig.EgMaterialDisadvantageAtLeastOnePawn), 0, 200),
 
-        // Passed Pawns
-        new Parameter(nameof(EvaluationConfig.PassedPawnPowerPer128), 128, 384),
-        new Parameter(nameof(EvaluationConfig.MgPassedPawnScalePer128), 0, 256),
-        new Parameter(nameof(EvaluationConfig.EgPassedPawnScalePer128), 64, 512),
-        new Parameter(nameof(EvaluationConfig.MgFreePassedPawnScalePer128), 0, 1024),
-        new Parameter(nameof(EvaluationConfig.EgFreePassedPawnScalePer128), 128, 1024),
-        new Parameter(nameof(EvaluationConfig.MgConnectedPassedPawnScalePer128), 0, 512),
-        new Parameter(nameof(EvaluationConfig.EgConnectedPassedPawnScalePer128), 64, 512),
-        new Parameter(nameof(EvaluationConfig.EgKingEscortedPassedPawn), 0, 32),
+        //// Passed Pawns
+        //new Parameter(nameof(EvaluationConfig.PassedPawnPowerPer128), 128, 384),
+        //new Parameter(nameof(EvaluationConfig.MgPassedPawnScalePer128), 0, 256),
+        //new Parameter(nameof(EvaluationConfig.EgPassedPawnScalePer128), 64, 512),
+        //new Parameter(nameof(EvaluationConfig.MgFreePassedPawnScalePer128), 0, 1024),
+        //new Parameter(nameof(EvaluationConfig.EgFreePassedPawnScalePer128), 128, 1024),
+        //new Parameter(nameof(EvaluationConfig.MgConnectedPassedPawnScalePer128), 0, 512),
+        //new Parameter(nameof(EvaluationConfig.EgConnectedPassedPawnScalePer128), 64, 512),
+        //new Parameter(nameof(EvaluationConfig.EgKingEscortedPassedPawn), 0, 32),
 
         //// King Safety
         //new Parameter(nameof(EvaluationConfig.MgKingSafetyPowerPer128), 128, 384),
@@ -173,15 +173,15 @@ public sealed class ParticleSwarms : List<ParticleSwarm>
         //new Parameter(nameof(EvaluationConfig.MgBishopCorner), -32, 32),
         //new Parameter(nameof(EvaluationConfig.EgBishopCorner), -32, 32),
 
-        //// Rook Location
-        //new Parameter(nameof(EvaluationConfig.MgRookAdvancement), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgRookAdvancement), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgRookSquareCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgRookSquareCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgRookFileCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgRookFileCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgRookCorner), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgRookCorner), -32, 32),
+        // Rook Location
+        new Parameter(nameof(EvaluationConfig.MgRookAdvancement), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgRookAdvancement), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgRookSquareCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgRookSquareCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgRookFileCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgRookFileCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgRookCorner), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgRookCorner), -32, 32),
 
         //// Queen Location
         //new Parameter(nameof(EvaluationConfig.MgQueenAdvancement), -32, 32),
@@ -193,15 +193,15 @@ public sealed class ParticleSwarms : List<ParticleSwarm>
         //new Parameter(nameof(EvaluationConfig.MgQueenCorner), -32, 32),
         //new Parameter(nameof(EvaluationConfig.EgQueenCorner), -32, 32),
 
-        //// King Location
-        //new Parameter(nameof(EvaluationConfig.MgKingAdvancement), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgKingAdvancement), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgKingSquareCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgKingSquareCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgKingFileCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgKingFileCentrality), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.MgKingCorner), -32, 32),
-        //new Parameter(nameof(EvaluationConfig.EgKingCorner), -32, 32),
+        // King Location
+        new Parameter(nameof(EvaluationConfig.MgKingAdvancement), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgKingAdvancement), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgKingSquareCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgKingSquareCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgKingFileCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgKingFileCentrality), -32, 32),
+        new Parameter(nameof(EvaluationConfig.MgKingCorner), -32, 32),
+        new Parameter(nameof(EvaluationConfig.EgKingCorner), -32, 32),
 
         //// Piece Mobility
         //new Parameter(nameof(EvaluationConfig.PieceMobilityPowerPer128), 0, 128),

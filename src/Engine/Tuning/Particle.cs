@@ -80,15 +80,15 @@ public sealed class Particle
         //Parameters[nameof(evalConfig.EgMaterialDisadvantagePawns)].Value = evalConfig.EgMaterialDisadvantagePawns;
         //Parameters[nameof(evalConfig.EgMaterialDisadvantageAtLeastOnePawn)].Value = evalConfig.EgMaterialDisadvantageAtLeastOnePawn;
 
-        // Passed Pawns
-        Parameters[nameof(evalConfig.PassedPawnPowerPer128)].Value = evalConfig.PassedPawnPowerPer128;
-        Parameters[nameof(evalConfig.MgPassedPawnScalePer128)].Value = evalConfig.MgPassedPawnScalePer128;
-        Parameters[nameof(evalConfig.EgPassedPawnScalePer128)].Value = evalConfig.EgPassedPawnScalePer128;
-        Parameters[nameof(evalConfig.MgFreePassedPawnScalePer128)].Value = evalConfig.MgFreePassedPawnScalePer128;
-        Parameters[nameof(evalConfig.EgFreePassedPawnScalePer128)].Value = evalConfig.EgFreePassedPawnScalePer128;
-        Parameters[nameof(evalConfig.MgConnectedPassedPawnScalePer128)].Value = evalConfig.MgConnectedPassedPawnScalePer128;
-        Parameters[nameof(evalConfig.EgConnectedPassedPawnScalePer128)].Value = evalConfig.EgConnectedPassedPawnScalePer128;
-        Parameters[nameof(evalConfig.EgKingEscortedPassedPawn)].Value = evalConfig.EgKingEscortedPassedPawn;
+        //// Passed Pawns
+        //Parameters[nameof(evalConfig.PassedPawnPowerPer128)].Value = evalConfig.PassedPawnPowerPer128;
+        //Parameters[nameof(evalConfig.MgPassedPawnScalePer128)].Value = evalConfig.MgPassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.EgPassedPawnScalePer128)].Value = evalConfig.EgPassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.MgFreePassedPawnScalePer128)].Value = evalConfig.MgFreePassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.EgFreePassedPawnScalePer128)].Value = evalConfig.EgFreePassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.MgConnectedPassedPawnScalePer128)].Value = evalConfig.MgConnectedPassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.EgConnectedPassedPawnScalePer128)].Value = evalConfig.EgConnectedPassedPawnScalePer128;
+        //Parameters[nameof(evalConfig.EgKingEscortedPassedPawn)].Value = evalConfig.EgKingEscortedPassedPawn;
 
         //// King Safety
         //Parameters[nameof(evalConfig.MgKingSafetyPowerPer128)].Value = evalConfig.MgKingSafetyPowerPer128;
@@ -140,15 +140,15 @@ public sealed class Particle
         //Parameters[nameof(evalConfig.MgBishopCorner)].Value = evalConfig.MgBishopCorner;
         //Parameters[nameof(evalConfig.EgBishopCorner)].Value = evalConfig.EgBishopCorner;
 
-        //// Rook Location
-        //Parameters[nameof(evalConfig.MgRookAdvancement)].Value = evalConfig.MgRookAdvancement;
-        //Parameters[nameof(evalConfig.EgRookAdvancement)].Value = evalConfig.EgRookAdvancement;
-        //Parameters[nameof(evalConfig.MgRookSquareCentrality)].Value = evalConfig.MgRookSquareCentrality;
-        //Parameters[nameof(evalConfig.EgRookSquareCentrality)].Value = evalConfig.EgRookSquareCentrality;
-        //Parameters[nameof(evalConfig.MgRookFileCentrality)].Value = evalConfig.MgRookFileCentrality;
-        //Parameters[nameof(evalConfig.EgRookFileCentrality)].Value = evalConfig.EgRookFileCentrality;
-        //Parameters[nameof(evalConfig.MgRookCorner)].Value = evalConfig.MgRookCorner;
-        //Parameters[nameof(evalConfig.EgRookCorner)].Value = evalConfig.EgRookCorner;
+        // Rook Location
+        Parameters[nameof(evalConfig.MgRookAdvancement)].Value = evalConfig.MgRookAdvancement;
+        Parameters[nameof(evalConfig.EgRookAdvancement)].Value = evalConfig.EgRookAdvancement;
+        Parameters[nameof(evalConfig.MgRookSquareCentrality)].Value = evalConfig.MgRookSquareCentrality;
+        Parameters[nameof(evalConfig.EgRookSquareCentrality)].Value = evalConfig.EgRookSquareCentrality;
+        Parameters[nameof(evalConfig.MgRookFileCentrality)].Value = evalConfig.MgRookFileCentrality;
+        Parameters[nameof(evalConfig.EgRookFileCentrality)].Value = evalConfig.EgRookFileCentrality;
+        Parameters[nameof(evalConfig.MgRookCorner)].Value = evalConfig.MgRookCorner;
+        Parameters[nameof(evalConfig.EgRookCorner)].Value = evalConfig.EgRookCorner;
 
         //// Queen Location
         //Parameters[nameof(evalConfig.MgQueenAdvancement)].Value = evalConfig.MgQueenAdvancement;
@@ -160,15 +160,15 @@ public sealed class Particle
         //Parameters[nameof(evalConfig.MgQueenCorner)].Value = evalConfig.MgQueenCorner;
         //Parameters[nameof(evalConfig.EgQueenCorner)].Value = evalConfig.EgQueenCorner;
 
-        //// King Location
-        //Parameters[nameof(evalConfig.MgKingAdvancement)].Value = evalConfig.MgKingAdvancement;
-        //Parameters[nameof(evalConfig.EgKingAdvancement)].Value = evalConfig.EgKingAdvancement;
-        //Parameters[nameof(evalConfig.MgKingSquareCentrality)].Value = evalConfig.MgKingSquareCentrality;
-        //Parameters[nameof(evalConfig.EgKingSquareCentrality)].Value = evalConfig.EgKingSquareCentrality;
-        //Parameters[nameof(evalConfig.MgKingFileCentrality)].Value = evalConfig.MgKingFileCentrality;
-        //Parameters[nameof(evalConfig.EgKingFileCentrality)].Value = evalConfig.EgKingFileCentrality;
-        //Parameters[nameof(evalConfig.MgKingCorner)].Value = evalConfig.MgKingCorner;
-        //Parameters[nameof(evalConfig.EgKingCorner)].Value = evalConfig.EgKingCorner;
+        // King Location
+        Parameters[nameof(evalConfig.MgKingAdvancement)].Value = evalConfig.MgKingAdvancement;
+        Parameters[nameof(evalConfig.EgKingAdvancement)].Value = evalConfig.EgKingAdvancement;
+        Parameters[nameof(evalConfig.MgKingSquareCentrality)].Value = evalConfig.MgKingSquareCentrality;
+        Parameters[nameof(evalConfig.EgKingSquareCentrality)].Value = evalConfig.EgKingSquareCentrality;
+        Parameters[nameof(evalConfig.MgKingFileCentrality)].Value = evalConfig.MgKingFileCentrality;
+        Parameters[nameof(evalConfig.EgKingFileCentrality)].Value = evalConfig.EgKingFileCentrality;
+        Parameters[nameof(evalConfig.MgKingCorner)].Value = evalConfig.MgKingCorner;
+        Parameters[nameof(evalConfig.EgKingCorner)].Value = evalConfig.EgKingCorner;
 
         //// Piece Mobility
         //Parameters[nameof(evalConfig.PieceMobilityPowerPer128)].Value = evalConfig.PieceMobilityPowerPer128;
@@ -224,15 +224,15 @@ public sealed class Particle
         //evaluation.Config.EgMaterialDisadvantagePawns = Parameters[nameof(EvaluationConfig.EgMaterialDisadvantagePawns)].Value;
         //evaluation.Config.EgMaterialDisadvantageAtLeastOnePawn = Parameters[nameof(EvaluationConfig.EgMaterialDisadvantageAtLeastOnePawn)].Value;
 
-        // Passed Pawns
-        evaluation.Config.PassedPawnPowerPer128 = Parameters[nameof(EvaluationConfig.PassedPawnPowerPer128)].Value;
-        evaluation.Config.MgPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgPassedPawnScalePer128)].Value;
-        evaluation.Config.EgPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgPassedPawnScalePer128)].Value;
-        evaluation.Config.MgFreePassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgFreePassedPawnScalePer128)].Value;
-        evaluation.Config.EgFreePassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgFreePassedPawnScalePer128)].Value;
-        evaluation.Config.MgConnectedPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgConnectedPassedPawnScalePer128)].Value;
-        evaluation.Config.EgConnectedPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgConnectedPassedPawnScalePer128)].Value;
-        evaluation.Config.EgKingEscortedPassedPawn = Parameters[nameof(EvaluationConfig.EgKingEscortedPassedPawn)].Value;
+        //// Passed Pawns
+        //evaluation.Config.PassedPawnPowerPer128 = Parameters[nameof(EvaluationConfig.PassedPawnPowerPer128)].Value;
+        //evaluation.Config.MgPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgPassedPawnScalePer128)].Value;
+        //evaluation.Config.EgPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgPassedPawnScalePer128)].Value;
+        //evaluation.Config.MgFreePassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgFreePassedPawnScalePer128)].Value;
+        //evaluation.Config.EgFreePassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgFreePassedPawnScalePer128)].Value;
+        //evaluation.Config.MgConnectedPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.MgConnectedPassedPawnScalePer128)].Value;
+        //evaluation.Config.EgConnectedPassedPawnScalePer128 = Parameters[nameof(EvaluationConfig.EgConnectedPassedPawnScalePer128)].Value;
+        //evaluation.Config.EgKingEscortedPassedPawn = Parameters[nameof(EvaluationConfig.EgKingEscortedPassedPawn)].Value;
 
         //// King Safety
         //evaluation.Config.MgKingSafetyPowerPer128 = Parameters[nameof(EvaluationConfig.MgKingSafetyPowerPer128)].Value;
@@ -284,15 +284,15 @@ public sealed class Particle
         //evaluation.Config.MgBishopCorner = Parameters[nameof(EvaluationConfig.MgBishopCorner)].Value;
         //evaluation.Config.EgBishopCorner = Parameters[nameof(EvaluationConfig.EgBishopCorner)].Value;
 
-        //// Rook Location
-        //evaluation.Config.MgRookAdvancement = Parameters[nameof(EvaluationConfig.MgRookAdvancement)].Value;
-        //evaluation.Config.EgRookAdvancement = Parameters[nameof(EvaluationConfig.EgRookAdvancement)].Value;
-        //evaluation.Config.MgRookSquareCentrality = Parameters[nameof(EvaluationConfig.MgRookSquareCentrality)].Value;
-        //evaluation.Config.EgRookSquareCentrality = Parameters[nameof(EvaluationConfig.EgRookSquareCentrality)].Value;
-        //evaluation.Config.MgRookFileCentrality = Parameters[nameof(EvaluationConfig.MgRookFileCentrality)].Value;
-        //evaluation.Config.EgRookFileCentrality = Parameters[nameof(EvaluationConfig.EgRookFileCentrality)].Value;
-        //evaluation.Config.MgRookCorner = Parameters[nameof(EvaluationConfig.MgRookCorner)].Value;
-        //evaluation.Config.EgRookCorner = Parameters[nameof(EvaluationConfig.EgRookCorner)].Value;
+        // Rook Location
+        evaluation.Config.MgRookAdvancement = Parameters[nameof(EvaluationConfig.MgRookAdvancement)].Value;
+        evaluation.Config.EgRookAdvancement = Parameters[nameof(EvaluationConfig.EgRookAdvancement)].Value;
+        evaluation.Config.MgRookSquareCentrality = Parameters[nameof(EvaluationConfig.MgRookSquareCentrality)].Value;
+        evaluation.Config.EgRookSquareCentrality = Parameters[nameof(EvaluationConfig.EgRookSquareCentrality)].Value;
+        evaluation.Config.MgRookFileCentrality = Parameters[nameof(EvaluationConfig.MgRookFileCentrality)].Value;
+        evaluation.Config.EgRookFileCentrality = Parameters[nameof(EvaluationConfig.EgRookFileCentrality)].Value;
+        evaluation.Config.MgRookCorner = Parameters[nameof(EvaluationConfig.MgRookCorner)].Value;
+        evaluation.Config.EgRookCorner = Parameters[nameof(EvaluationConfig.EgRookCorner)].Value;
 
         //// Queen Location
         //evaluation.Config.MgQueenAdvancement = Parameters[nameof(EvaluationConfig.MgQueenAdvancement)].Value;
@@ -304,15 +304,15 @@ public sealed class Particle
         //evaluation.Config.MgQueenCorner = Parameters[nameof(EvaluationConfig.MgQueenCorner)].Value;
         //evaluation.Config.EgQueenCorner = Parameters[nameof(EvaluationConfig.EgQueenCorner)].Value;
 
-        //// King Location
-        //evaluation.Config.MgKingAdvancement = Parameters[nameof(EvaluationConfig.MgKingAdvancement)].Value;
-        //evaluation.Config.EgKingAdvancement = Parameters[nameof(EvaluationConfig.EgKingAdvancement)].Value;
-        //evaluation.Config.MgKingSquareCentrality = Parameters[nameof(EvaluationConfig.MgKingSquareCentrality)].Value;
-        //evaluation.Config.EgKingSquareCentrality = Parameters[nameof(EvaluationConfig.EgKingSquareCentrality)].Value;
-        //evaluation.Config.MgKingFileCentrality = Parameters[nameof(EvaluationConfig.MgKingFileCentrality)].Value;
-        //evaluation.Config.EgKingFileCentrality = Parameters[nameof(EvaluationConfig.EgKingFileCentrality)].Value;
-        //evaluation.Config.MgKingCorner = Parameters[nameof(EvaluationConfig.MgKingCorner)].Value;
-        //evaluation.Config.EgKingCorner = Parameters[nameof(EvaluationConfig.EgKingCorner)].Value;
+        // King Location
+        evaluation.Config.MgKingAdvancement = Parameters[nameof(EvaluationConfig.MgKingAdvancement)].Value;
+        evaluation.Config.EgKingAdvancement = Parameters[nameof(EvaluationConfig.EgKingAdvancement)].Value;
+        evaluation.Config.MgKingSquareCentrality = Parameters[nameof(EvaluationConfig.MgKingSquareCentrality)].Value;
+        evaluation.Config.EgKingSquareCentrality = Parameters[nameof(EvaluationConfig.EgKingSquareCentrality)].Value;
+        evaluation.Config.MgKingFileCentrality = Parameters[nameof(EvaluationConfig.MgKingFileCentrality)].Value;
+        evaluation.Config.EgKingFileCentrality = Parameters[nameof(EvaluationConfig.EgKingFileCentrality)].Value;
+        evaluation.Config.MgKingCorner = Parameters[nameof(EvaluationConfig.MgKingCorner)].Value;
+        evaluation.Config.EgKingCorner = Parameters[nameof(EvaluationConfig.EgKingCorner)].Value;
 
         //// Piece Mobility
         //evaluation.Config.PieceMobilityPowerPer128 = Parameters[nameof(EvaluationConfig.PieceMobilityPowerPer128)].Value;
