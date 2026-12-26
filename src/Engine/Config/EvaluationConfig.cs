@@ -64,34 +64,34 @@ public sealed class EvaluationConfig
     public int MgKingSafetyDefendingPiecesPer8 = 17;
 
     // Pawn Location
-    public int MgPawnAdvancement = -3;
-    public int EgPawnAdvancement = 18;
-    public int MgPawnSquareCentrality = 9;
-    public int EgPawnSquareCentrality = -35;
-    public int MgPawnFileCentrality = -10;
-    public int EgPawnFileCentrality = 25;
-    public int MgPawnCorner = -6;
-    public int EgPawnCorner = 12;
+    public int MgPawnAdvancement = -5;
+    public int EgPawnAdvancement = 19;
+    public int MgPawnSquareCentrality = 17;
+    public int EgPawnSquareCentrality = -34;
+    public int MgPawnFileCentrality = -15;
+    public int EgPawnFileCentrality = 24;
+    public int MgPawnCorner = -9;
+    public int EgPawnCorner = 16;
 
     // Knight Location 
-    public int MgKnightAdvancement = 1;
-    public int EgKnightAdvancement = 15;
-    public int MgKnightSquareCentrality = 4;
-    public int EgKnightSquareCentrality = 18;
-    public int MgKnightFileCentrality = 0;
+    public int MgKnightAdvancement = 0;
+    public int EgKnightAdvancement = 16;
+    public int MgKnightSquareCentrality = 5;
+    public int EgKnightSquareCentrality = 17;
+    public int MgKnightFileCentrality = 1;
     public int EgKnightFileCentrality = -4;
     public int MgKnightCorner = -3;
-    public int EgKnightCorner = -28;
+    public int EgKnightCorner = -24;
 
     // Bishop Location
-    public int MgBishopAdvancement = -3;
+    public int MgBishopAdvancement = -2;
     public int EgBishopAdvancement = 7;
-    public int MgBishopSquareCentrality = 15;
-    public int EgBishopSquareCentrality = 1;
+    public int MgBishopSquareCentrality = 13;
+    public int EgBishopSquareCentrality = 3;
     public int MgBishopFileCentrality = -9;
-    public int EgBishopFileCentrality = 8;
-    public int MgBishopCorner = 3;
-    public int EgBishopCorner = -4;
+    public int EgBishopFileCentrality = 9;
+    public int MgBishopCorner = 1;
+    public int EgBishopCorner = -3;
 
     // Rook Location
     public int MgRookAdvancement = 7;
@@ -106,12 +106,12 @@ public sealed class EvaluationConfig
     // Queen Location
     public int MgQueenAdvancement = -18;
     public int EgQueenAdvancement = 31;
-    public int MgQueenSquareCentrality = -3;
-    public int EgQueenSquareCentrality = 16;
-    public int MgQueenFileCentrality = -3;
-    public int EgQueenFileCentrality = -4;
-    public int MgQueenCorner = 2;
-    public int EgQueenCorner = -8;
+    public int MgQueenSquareCentrality = -1;
+    public int EgQueenSquareCentrality = 13;
+    public int MgQueenFileCentrality = -2;
+    public int EgQueenFileCentrality = -5;
+    public int MgQueenCorner = 3;
+    public int EgQueenCorner = -9;
 
     // King Location
     public int MgKingAdvancement = 7;
