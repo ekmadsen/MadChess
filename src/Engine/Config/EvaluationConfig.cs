@@ -135,31 +135,31 @@ public sealed class EvaluationConfig
     public int EgQueenMobilityScale = 339;
 
     // Pawn Structure
-    public int MgIsolatedPawn = 14;
-    public int EgIsolatedPawn = 41;
-    public int MgDoubledPawn = 21;
-    public int EgDoubledPawn = 23;
+    public int MgIsolatedPawn = 15;
+    public int EgIsolatedPawn = 40;
+    public int MgDoubledPawn = 27;
+    public int EgDoubledPawn = 22;
 
     // Threats
     public int MgPawnThreatenMinor = 37;
-    public int EgPawnThreatenMinor = 44;
+    public int EgPawnThreatenMinor = 58;
     public int MgPawnThreatenMajor = 58;
-    public int EgPawnThreatenMajor = 34;
-    public int MgMinorThreatenMajor = 48;
-    public int EgMinorThreatenMajor = 46;
+    public int EgPawnThreatenMajor = 40;
+    public int MgMinorThreatenMajor = 45;
+    public int EgMinorThreatenMajor = 44;
 
     // Minor Pieces
-    public int MgBishopPair = 23;
-    public int EgBishopPair = 166;
-    public int MgKnightOutpost = 33;
-    public int EgKnightOutpost = 33;
-    public int MgBishopOutpost = 39;
-    public int EgBishopOutpost = 21;
+    public int MgBishopPair = 25;
+    public int EgBishopPair = 171;
+    public int MgKnightOutpost = 35;
+    public int EgKnightOutpost = 31;
+    public int MgBishopOutpost = 40;
+    public int EgBishopOutpost = 16;
 
     // Major Pieces
     // ReSharper disable InconsistentNaming
-    public int MgRook7thRank = 8;
-    public int EgRook7thRank = 26;
+    public int MgRook7thRank = 2;
+    public int EgRook7thRank = 32;
     // ReSharper restore InconsistentNaming
 
     // Limit Strength

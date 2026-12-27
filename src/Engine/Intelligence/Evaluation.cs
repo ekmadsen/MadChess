@@ -27,7 +27,7 @@ namespace ErikTheCoder.MadChess.Engine.Intelligence;
 
 public sealed class Evaluation
 {
-    private const int _egKingCornerFactor = 50;
+    private const int _egKingPositionFactor = 50;
     private const int _egKbnPenalty = 300;
     private readonly LimitStrengthEvalConfig _limitStrengthConfig;
     private readonly int[] _limitStrengthElos;
@@ -615,25 +615,22 @@ public sealed class Evaluation
     private bool EvaluateSimpleEndgame(Position position, Color color)
     {
         // TODO: Add detection of unwinnable KBPk endgame, where enemy king prevents pawn from promoting, and bishop is wrong color.
-        // TODO: For KQkr endgames, add inverse bonus for distance between kings.
 
         var enemyColor = 1 - color;
+
         var pawnCount = Bitwise.CountSetBits(position.GetPawns(color));
-        var enemyPawnCount = Bitwise.CountSetBits(position.GetPawns(enemyColor));
-
         var minorPieceCount = Bitwise.CountSetBits(position.GetMinorPieces(color));
+        var rookCount = Bitwise.CountSetBits(position.GetRooks(color));
         var majorPieceCount = Bitwise.CountSetBits(position.GetMajorPieces(color));
-
         var pawnsAndPiecesCount = pawnCount + minorPieceCount + majorPieceCount;
 
+        var enemyPawnCount = Bitwise.CountSetBits(position.GetPawns(enemyColor));
         var enemyKnightCount = Bitwise.CountSetBits(position.GetKnights(enemyColor));
-
         var enemyBishops = position.GetBishops(enemyColor);
         var enemyBishopCount = Bitwise.CountSetBits(enemyBishops);
-
         var enemyMinorPieceCount = enemyKnightCount + enemyBishopCount;
+        var enemyQueenCount = Bitwise.CountSetBits(position.GetQueens(enemyColor));
         var enemyMajorPieceCount = Bitwise.CountSetBits(position.GetMajorPieces(enemyColor));
-
         var enemyPawnsAndPiecesCount = enemyPawnCount + enemyMinorPieceCount + enemyMajorPieceCount;
 
         var kingSquare = Bitwise.FirstSetSquare(position.GetKing(color));
@@ -656,16 +653,26 @@ public sealed class Evaluation
                 var enemyBishopSquareColor = (Board.SquareColors[(int)Color.White] & enemyBishops) > 0 ? Color.White : Color.Black;
                 var distanceToCorrectColorCorner = Board.DistanceToNearestCornerOfColor[(int)enemyBishopSquareColor][(int)kingSquare];
                 // Penalize K vrs KBN so engine, with a knight, prefers to promote pawn to Q for K vrs KQN instead of promoting pawn to B for K vrs KBN.
-                _staticScore.EgSimple[(int)enemyColor] = StaticScore.SimpleEndgame - distanceToCorrectColorCorner -
-                                                         Board.SquareDistances[(int)kingSquare][(int)enemyKingSquare] - _egKbnPenalty;
+                _staticScore.EgSimple[(int)enemyColor] = StaticScore.SimpleEndgame - distanceToCorrectColorCorner - Board.SquareDistances[(int)kingSquare][(int)enemyKingSquare] - _egKbnPenalty;
                 return true;
 
             case 0 when enemyMajorPieceCount > 0:
                 // K vrs K + Major Piece
                 // Push lone king to corner.  Push winning king close to lone king.
-                // Multiply king distances by a factor to overcome piece location values.
+                // Multiply king distances by a factor to overcome pawn location values.
                 EvaluatePawns(position, enemyColor); // Incentivize engine to promote its passed pawns.
-                _staticScore.EgSimple[(int)enemyColor] = StaticScore.SimpleEndgame - (_egKingCornerFactor * (Board.DistanceToNearestCorner[(int)kingSquare] + Board.SquareDistances[(int)kingSquare][(int)enemyKingSquare]));
+                _staticScore.EgSimple[(int)enemyColor] = StaticScore.SimpleEndgame - (_egKingPositionFactor * (Board.DistanceToNearestCorner[(int)kingSquare] + Board.SquareDistances[(int)kingSquare][(int)enemyKingSquare]));
+                return true;
+
+            case 1 when (rookCount == 1) && (enemyQueenCount == 1):
+                // K + R vrs K + Q
+                // Push losing king to edge.  Push losing rook away from its king.  Push winning king close to losing king.  
+                // Multiply king distances by a factor to overcome pawn location values.
+                var rookSquare = Bitwise.FirstSetSquare(position.GetRooks(color));
+                EvaluatePawns(position, enemyColor); // Incentivize engine to promote its passed pawns.
+                _staticScore.EgSimple[(int)enemyColor] = StaticScore.SimpleEndgame + (_egKingPositionFactor * (Board.DistanceToCentralSquares[(int)kingSquare] + Board.SquareDistances[(int)kingSquare][(int)rookSquare]))
+                                                                                   - (_egKingPositionFactor * Board.SquareDistances[(int)kingSquare][(int)enemyKingSquare])
+                                                                                   - Config.EgRookMaterial; // Incentivize engine to capture rook.
                 return true;
         }
 
