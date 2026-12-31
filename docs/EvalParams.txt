@@ -1,4 +1,3 @@
-showevalparams
 Material
 ===========
 MG Pawn:    100

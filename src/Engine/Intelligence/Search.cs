@@ -55,8 +55,8 @@ public sealed class Search : IDisposable
     private const int _nullStaticScoreMaxReduction = 4;
     private const int _iidReduction = 4;
     private const int _lmrMaxIndex = 64;
-    private const int _lmrScalePer128 = 40;
-    private const int _lmrConstPer128 = -64;
+    private const int _lmrScalePer128 = 36;
+    private const int _lmrConstPer128 = -36;
     private const int _losingCaptureReduction = 1;
     private const int _losingCaptureMaxHistoryAdjustmentPer128 = 256;
     private const int _lmrMaxHistoryAdjustmentPer128 = 384;
